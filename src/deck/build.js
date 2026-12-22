@@ -79,7 +79,7 @@ section('Choose');
 
 { const s = slide('Fix the basics before you add an architecture', 'Anthropic sells AI models and tested its own method. The figures are averages over several collections with one embedding model. Each bar includes the improvements above it. Hybrid search means embedding and keyword search together. A reranker reads the question with each passage and keeps the best ones. Anthropic also suggests that below about 200,000 tokens you can put everything in the prompt.');
   T(s, 'Searches that missed the relevant text in the top 20 results', .6, 1.45, 7.2, .4, { fontSize: 16, color: MUT });
-  barChart(s, { title: 'Searches that missed the relevant text', labels: ['Embeddings alone', '+ context in each chunk', '+ keyword search', '+ reranking'], series: ['Missed'], values: [[5.7, 3.7, 2.9, 1.9]], hi: [3], unit: '%', max: 7 }, .5, 1.85, 7.4, 3.9);
+  barChart(s, { title: 'Searches that missed the relevant text', labels: ['Embeddings alone', '+ context in each chunk', '+ keyword search', '+ reranking'], series: ['Missed'], values: [[5.7, 3.7, 2.9, 1.9]], hi: [3], unit: '%', max: 7 }, .5, 1.85, 7.4, 3.9, { layout: { x: .32, y: .03, w: .6, h: .94 } });
   T(s, 'Two thirds', 8.5, 1.55, 4.2, .75, { fontSize: 38, bold: true }); T(s, 'of the misses went away without changing the shape of the system', 8.5, 2.35, 4.2, .7, { color: MUT });
   head(s, 'Do these first', 8.5, 3.45, 4.2); bullets(s, ['Split at headings, not mid-thought', 'Say where each chunk came from', 'Search by meaning and by keyword', 'Rerank, then send the best 5 to 10', 'Allow “I could not find this”'], 8.5, 3.9, 4.2, 2.3);
   src(s, 'Source: Anthropic, September 2024. A vendor testing its own method. Average over several collections with one embedding model.'); }

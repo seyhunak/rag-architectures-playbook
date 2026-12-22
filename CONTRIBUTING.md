@@ -15,8 +15,8 @@ For a small fix, open a pull request. For a new architecture or section, open an
 1. Edit the source in `src/`, not the PDF or PPTX directly. The nine architectures live in `src/content/architectures.json`, which feeds both.
 2. Run `npm run build`. The PDF step prints how full each page is and lists any overflow.
 3. Look at the pages and slides you changed.
-4. Update the README if the fact appears there too. If you changed how the PDF pages look, update `assets/preview.png`.
-5. Commit the rebuilt PDF and PPTX with your source change.
+4. Update the README if the fact appears there too.
+5. Commit the rebuilt PDF and PPTX with your source change. The GIF is exported from the deck by hand, so say in the pull request if your change makes it out of date.
 
 ## Standards for content
 

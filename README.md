@@ -10,11 +10,11 @@
 [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 [![Co-authored by Claude Opus 5.6](https://img.shields.io/badge/Co--authored_by-Claude_Opus_5.6-D97757?logo=anthropic&logoColor=white)](https://github.com/seyhunak/rag-architectures-playbook/commits/main)
 
-Nine common ways to help a language model answer from your documents, and how to choose between them. Each one gets a diagram, pseudocode, published evidence and common failures. It comes as a 21-page PDF and a 20-slide deck you can edit and present.
+Nine common ways to help a language model answer from your documents, and how to choose between them. Each one gets a diagram, pseudocode, published evidence and common failures. It comes as a 21-page PDF, a 20-slide deck you can edit and present, and an 80-second GIF of the slides.
 
-**[Read the playbook (PDF)](RAG-architectures-playbook.pdf)** · **[Download the slide deck (PPTX)](https://github.com/seyhunak/rag-architectures-playbook/raw/main/RAG-architectures-playbook.pptx)**
+**[Read the playbook (PDF)](RAG-architectures-playbook.pdf)** · **[Download the slide deck (PPTX)](https://github.com/seyhunak/rag-architectures-playbook/raw/main/RAG-architectures-playbook.pptx)** · **[Open the animated version (GIF)](RAG-architectures-playbook.gif)**
 
-[![Six pages from the playbook: the cover, the page for finding your architecture, Fusion RAG, Corrective RAG, Agentic RAG and the side-by-side comparison](assets/preview.png)](RAG-architectures-playbook.pdf)
+![Animated preview of all 20 slides, from choosing an architecture through the nine architectures, their costs, combining them and tracing a wrong answer](RAG-architectures-playbook.gif)
 
 ## The idea
 
@@ -94,12 +94,23 @@ npx playwright install chromium
 npm run build
 ```
 
-To make one file, use `npm run pdf` or `npm run deck`. Edit the sources, not the finished files:
+`npm run build` makes the PDF and the deck. To make one, use `npm run pdf` or `npm run deck`.
+
+The GIF is made separately from the finished deck. It needs [Poppler](https://poppler.freedesktop.org/) and [ffmpeg](https://ffmpeg.org/). Export the deck to PDF from Keynote, PowerPoint or another app, then run:
+
+```bash
+npm run gif -- slides.pdf
+```
+
+On a Mac, `npm run gif` without a file tries to export through Keynote for you.
+
+Edit the sources, not the finished files:
 
 ```text
 src/content/architectures.json   The nine architectures, shared by the PDF and the deck
 src/playbook/build.py            The other PDF pages, diagrams and styles
 src/deck/build.js                The other slides, charts and speaker notes
+src/deck/gif.js                  GIF export from the finished deck
 ```
 
 ## Contributing

@@ -8,6 +8,7 @@
   "scripts": {
     "deck": "node src/deck/build.js",
     "pdf": "python3 src/playbook/build.py && node src/playbook/render.js",
+    "gif": "node src/deck/gif.js",
     "build": "npm run pdf && npm run deck"
   },
   "dependencies": {
